@@ -1,60 +1,112 @@
 # labpythonAWS
 
-Resumo do curso **Introduction to Programming** da AWS, em Python 3.
-Este repositório é só documentação: o que cada laboratório ensina, as decisões de
-código que importam e os erros que o roteiro faz você encontrar.
+Projeto completo do curso **Introduction to Programming** da AWS, em Python 3.
+Todos os laboratórios estão aqui, organizados por módulo, cada um com o código que
+foi escrito no laboratório e o comentário explicando o que ele faz.
 
 O material original roda em um laboratório da AWS — instância EC2 com VS Code
 Server, acesso por `LabIDEURL` e `LabIDEPassword`, e **sem persistência**: ao
-encerrar, a máquina é destruída. Por isso o valor do curso está no que fica
-registrado, não nos arquivos que desaparecem.
+encerrar, a máquina é destruída. Por isso o código vive aqui, versionado.
 
----
+English version: [README.en.md](README.en.md)
 
-## Módulo 1 — Fundamentos (Python Basics)
+## Como rodar
 
-**1. Hello, World.** Criar o arquivo `.py`, salvar em `/home/ec2-user/environment`
-e executar com `python3 arquivo.py`. `print()` é a saída padrão.
+Cada laboratório é independente e usa só a biblioteca padrão. Entre na pasta e
+execute:
 
-**2. Tipos numéricos.** `int`, `float`, `complex` (com `j`) e `bool`. `type()`
-revela o tipo; `str()` faz o *casting* necessário para concatenar número com texto.
-Detalhe que o roteiro destaca: `bool` é um `int` disfarçado — `True` é 1, `False`
-é 0.
+```bash
+cd modulo-1-fundamentos/01-hello-world
+python3 lab-108-hello-world.py
+```
 
-**3. Strings.** Concatenação com `+`, leitura com `input()` e formatação com
-`"{}, você gosta de {} {}!".format(...)`. `input()` pausa o programa até o ENTER.
+Quatro laboratórios pedem entrada pelo teclado. Para rodar sem digitar:
 
-**4. Listas, tuplas e dicionários.** `list` é mutável e indexada por posição
-(começa em 0); `tuple` é imutável, definida com parênteses; `dict` troca a posição
-por chave nomeada.
+```bash
+cd modulo-1-fundamentos/03-strings
+printf 'Maria\nblue\ndog\n' | python3 lab-110-strings.py
 
-**5. Categorizar valores.** Lista aceita tipos misturados — coisa que muitas
-linguagens não permitem. O `for` percorre e `type()` mostra o tipo de cada item.
+cd modulo-1-fundamentos/07-condicionais
+printf 'yes\nstamps\n' | python3 lab-114-condicionais.py
 
-**6. Tipos compostos.** Dicionário dentro de lista, alimentado por um CSV. A lição
-central é o **`copy.deepcopy`**: sem ele, todas as entradas apontam para o mesmo
-dicionário e o inventário termina com o último carro repetido — o Python copia a
-referência, não o conteúdo.
+cd modulo-1-fundamentos/08-loops
+printf '1\n2\n3\n4\n5\n' | python3 lab-115-loops.py
 
-**7. Condicionais.** `if` / `else` / `elif` e a comparação com `==`. Só um caminho
-executa: ao encontrar a primeira condição verdadeira, o Python ignora o resto.
+cd modulo-3-funcoes-arquivos-sistema/13-cifra-de-cesar
+printf 'new message\n4\n' | python3 lab-124-cifra-de-cesar.py
+```
 
-**8. Loops.** `while` com condição de parada (jogo de adivinhar número com
-`random.randint`) e `for` com `range(0, 11)` — que imprime até **10**, porque o
-limite superior não é incluído. É o erro de um a menos mais comum.
+## Estrutura
 
-**9. Repositório Git.** Laboratório sem código: conta no GitHub, repositório
-privado com README, upload de arquivos e download em zip.
+```
+labpythonAWS/
+├── README.md          ← este arquivo (PT-BR)
+├── README.en.md       ← English version
+│
+├── modulo-1-fundamentos/
+│   ├── 01-hello-world/lab-108-hello-world.py
+│   ├── 02-tipos-numericos/lab-109-tipos-numericos.py
+│   ├── 03-strings/lab-110-strings.py
+│   ├── 04-colecoes/lab-111-colecoes.py
+│   ├── 05-categorizar-valores/lab-112-categorizar-valores.py
+│   ├── 06-tipos-compostos/          (lab-113 + car_fleet.csv)
+│   ├── 07-condicionais/lab-114-condicionais.py
+│   ├── 08-loops/lab-115-loops.py
+│   └── 09-git-github/README.md      (laboratório sem código)
+│
+├── modulo-2-insulina/
+│   ├── 10-preparar-sequencia/       (lab-118 + preproinsulin-seq.txt + as 4 cadeias)
+│   ├── 11-peso-molecular/lab-120-peso-molecular.py
+│   └── 12-carga-liquida/lab-122-carga-liquida.py
+│
+├── modulo-3-funcoes-arquivos-sistema/
+│   ├── 13-cifra-de-cesar/lab-124-cifra-de-cesar.py
+│   ├── 14-manipulador-json/         (lab-126 + jsonFileHandler.py + calc_weight_json.py + files/insulin.json)
+│   ├── 15-administracao-de-sistema/lab-128-administracao-de-sistema.py
+│   └── 16-depurador/lab-129-depurador.py
+│
+└── modulo-4-depuracao/
+    └── 17-depuracao-cifra-de-cesar/lab-130-depuracao-cifra-de-cesar.py
+```
 
----
+**Convenção de nome:** `lab-NNN-descricao.py`. O número é a ordem do laboratório na
+plataforma da AWS — permite rastrear o original — e o sufixo diz o que o arquivo
+faz. Cada arquivo traz, no topo, resumo em português, analogia e o equivalente em
+inglês.
 
-## Módulo 2 — Aplicação real: insulina humana
+## Módulo 1 — Fundamentos
+
+| # | Arquivo | O que ensina |
+|---|---|---|
+| 108 | `hello-world` | `print`, extensão `.py`, executar com `python3 arquivo.py` |
+| 109 | `tipos-numericos` | `int`, `float`, `complex`, `bool`; `type()` e `str()` |
+| 110 | `strings` | Concatenação com `+`, `input()` e formatação com `format()` |
+| 111 | `colecoes` | `list` mutável, `tuple` imutável e `dict` com chave nomeada |
+| 112 | `categorizar-valores` | Lista com tipos misturados e `for` mostrando o tipo de cada item |
+| 113 | `tipos-compostos` | Dicionário dentro de lista, leitura de CSV e `copy.deepcopy` |
+| 114 | `condicionais` | `if` / `else` / `elif`; só um caminho executa |
+| 115 | `loops` | `while` (adivinhar número) e `for` com `range(0, 11)` |
+| 09 | `git-github` | Repositório, commit, remote — a história deste repositório |
+
+**A lição do `deepcopy`:** sem ele, todas as entradas da lista apontam para o mesmo
+dicionário e o inventário termina com o último carro repetido quatro vezes — o
+Python copia a referência, não o conteúdo.
+
+**A lição do `range`:** `range(0, 11)` imprime de 0 a **10**; o limite superior não
+entra. É o erro de um a menos mais comum.
+
+## Módulo 2 — Insulina humana
 
 A **pré-proinsulina humana** tem 110 aminoácidos. O arquivo do NCBI vem sujo:
 cabeçalho `ORIGIN`, numeração de linha, espaços e `//` no fim.
 
-**10. Preparar a análise.** Limpar o texto — manualmente ou por regex — e conferir
-que sobraram 110 caracteres. Depois separar as cadeias:
+| # | Arquivo | O que faz |
+|---|---|---|
+| 118 | `preparar-sequencia` | Limpa com regex, valida 110 caracteres e grava as 4 cadeias |
+| 120 | `peso-molecular` | Conta aminoácidos, soma os pesos e compara com 5.807,63 Da |
+| 122 | `carga-liquida` | Carga da insulina de pH 0 a 14, com `pKR` e `while` |
+
+Cadeias separadas pelo laboratório 118:
 
 | Arquivo | Aminoácidos | Tamanho | O que é |
 |---|---|---|---|
@@ -63,96 +115,67 @@ que sobraram 110 caracteres. Depois separar as cadeias:
 | `cinsulin-seq-clean.txt` | 55–89 | 35 | peptídeo C |
 | `ainsulin-seq-clean.txt` | 90–110 | 21 | cadeia A |
 
-A insulina madura é **cadeia B + cadeia A** = 51 aminoácidos; a sequência sinal e
-o peptídeo C são cortados no processamento.
+A insulina madura é **cadeia B + cadeia A** = 51 aminoácidos; a sequência sinal e o
+peptídeo C são cortados no processamento.
 
-O roteiro ainda provoca uma decisão de engenharia: automatizar a limpeza vale a
-pena para um arquivo? Não. Vale para mil. É a discussão de escopo contra tempo.
-
-**11. Sequência como string e peso numérico.** A sequência vira variável `str` e o
-peso é somado aminoácido por aminoácido.
-
-**12. Peso molecular com compreensão de dicionário.** Conta cada aminoácido com
-`count()`, multiplica pelo peso e soma. O resultado é **6.696,42 Da** contra os
-**5.807,63 Da** reais — erro de **15,30%**, calculado como
-`(|medido − aceito| / aceito) × 100`.
-
-O roteiro atribui a diferença a ligações e processamento pós-traducional. Na
-prática, a maior parte vem de outro lugar: cada ligação peptídica perde uma
-molécula de água (18,015 Da). Descontando `18,015 × (n − 1)`, o valor cai para
-**~5.796 Da** — praticamente o gabarito.
-
-**13. Carga líquida por pH.** Calcular a carga da insulina de pH 0 a 14. Só sete
-aminoácidos contribuem (Y, C, K, H, R, D, E), cada um com seu `pKR`: carga positiva
-dos básicos (K, H, R) menos a negativa dos ácidos (Y, C, D, E), em um `while` que
-incrementa o pH. É a ponte entre química e código — a fórmula de Henderson-Hasselbalch
-virando loop.
-
----
+**Sobre o peso molecular:** o cálculo direto dá **6.696,42 Da** contra os
+**5.807,63 Da** reais — erro de **15,30%**. O roteiro atribui a diferença ao
+processamento pós-traducional, mas a maior parte vem de outro lugar: cada ligação
+peptídica perde uma molécula de água (18,015 Da). Descontando `18,015 × (n − 1)`,
+o valor cai para **~5.796 Da** — praticamente o gabarito.
 
 ## Módulo 3 — Funções, arquivos e sistema
 
-**14. Cifra de César com funções.** O programa é quebrado em funções pequenas:
-`getDoubleAlphabet` (alfabeto duplicado para permitir o deslocamento), `getMessage`,
-`getCipherKey`, `encryptMessage`, `decryptMessage` e `runCaesarCipherProgram`.
+| # | Arquivo | O que faz |
+|---|---|---|
+| 124 | `cifra-de-cesar` | Cifra e decifra com funções; alfabeto duplicado, chave 1–25 |
+| 126 | `manipulador-json` | Módulo lê `files/insulin.json`, calcula o peso e o erro percentual |
+| 128 | `administracao-de-sistema` | `os.system()` e `subprocess.run()` executando Bash |
+| 129 | `depurador` | Script curto para praticar breakpoint, WATCH e step over |
 
-Duas lições de arquitetura: **reutilizar** `encryptMessage` para descriptografar
+Duas lições de arquitetura na cifra: **reutilizar** `encryptMessage` para decifrar
 passando a chave negativa, em vez de reescrever a lógica; e **função não roda
-sozinha** — o programa não faz nada até alguém chamar `runCaesarCipherProgram()`.
+sozinha** — sem chamar `runCaesarCipherProgram()` no fim, nada acontece.
 
-**15. Manipulador de arquivo JSON.** Dois arquivos: `jsonFileHandler.py`, módulo com
-`readJsonFile()` protegido por `try/except IOError`, e `calc_weight_json.py`, que
-importa esse módulo, lê `files/insulin.json`, calcula o peso molecular e imprime o
-percentual de erro. Primeiro contato com dado separado do código — a semente de
-qualquer pipeline.
+Em administração de sistemas, a diferença que importa: `os.system()` recebe string,
+`subprocess.run()` recebe lista de argumentos — e é o recomendado, porque evita
+interpretação de shell.
 
-**16. Administração de sistemas.** `os.system("ls")` e
-`subprocess.run(["ls", "-l", "README.md"])`, além de `uname -a` e `ps -x`. A
-diferença que importa: `os.system()` recebe string, `subprocess.run()` recebe lista
-de argumentos — e é o recomendado, porque evita interpretação de shell.
+## Módulo 4 — Depuração
 
-**17. Depurador.** Pontos de interrupção, `WATCH` de variáveis, *step over* e
-*continue* no VS Code, e o `pdb` para andar linha a linha.
+Quatro versões da cifra, cada uma com um bug. As quatro corrigidas estão em
+`lab-130`, e cada uma ensina uma classe de erro:
 
----
+| Bug | Sintoma | Causa | Correção |
+|---|---|---|---|
+| 1 | `TypeError: unsupported operand type(s) for +` | soma `int` com `str`: a chave vem de `input()` como texto | `int(cipherKey)` |
+| 2 | mensagem parcialmente cifrada | falta `message.upper()`; minúsculas passam intactas | aplicar `upper()` antes do loop |
+| 3 | descriptografia devolve texto trocado | calcula `decryptKey` negativo e chama `encryptMessage` com `cipherKey` | passar `decryptKey` |
+| 4 | saída mostra o texto cifrado | `print` exibe `myEncryptedMessage` sob o rótulo de decifrado | imprimir `myDecryptedMessage` |
 
-## Módulo 4 — Depurar a cifra de César
-
-Quatro versões do mesmo programa, cada uma com um bug diferente. É o melhor
-exercício do curso, porque cada bug ensina uma classe de erro:
-
-**Bug 1 — `TypeError: unsupported operand type(s) for +: 'int' and 'str'`.**
-`newPosition = position + cipherKey` soma inteiro com texto: a chave vem de
-`input()` como string. Correção: `int(cipherKey)`.
-
-**Bug 2 — mensagem parcialmente cifrada.** Falta `message.upper()` antes do loop.
-Só as maiúsculas são deslocadas; minúsculas passam intactas. O programa não estoura,
-só entrega resultado errado — o tipo de bug mais perigoso.
-
-**Bug 3 — descriptografia devolve texto trocado.** `decryptMessage` calcula
-`decryptKey = -1 * int(cipherKey)` e depois chama `encryptMessage` **com
-`cipherKey`**, ignorando a chave negativa. Cifra de novo em vez de decifrar.
-
-**Bug 4 — a saída impressa é a mensagem cifrada.** O `print` final exibe
-`myEncryptedMessage` sob o rótulo "Decrypted Message". O cálculo está certo; a
-variável impressa é a errada.
-
-Os quatro juntos cobrem o que se vê na prática: erro que estoura, erro que
-silencia, erro de variável trocada e erro de lógica.
-
----
+O bug 1 estoura e aparece na hora; o 2 e o 4 entregam resultado errado em silêncio —
+o tipo mais perigoso.
 
 ## Correções em relação ao material original
 
-O roteiro foi traduzido automaticamente e traz três problemas que valem registrar:
+O roteiro foi traduzido automaticamente e trazia três problemas:
 
-1. **`verdadeiro` e `falso`** aparecem como se fossem código Python. A sintaxe
+1. **`verdadeiro` e `falso`** apareciam como se fossem código Python. A sintaxe
    correta é `True` e `False`.
-2. **"Carga"** aparece onde deveria ser `load` (`json.Carga` em vez de `json.load`),
-   e "arquivo" onde deveria ser `file`.
+2. **"Carga"** aparecia onde deveria ser `load` (`json.Carga` em vez de
+   `json.load`), e "arquivo" onde deveria ser `file`.
 3. **O erro de 15,30% no peso molecular** é apresentado como limitação do programa,
-   mas o motivo principal é a água perdida em cada ligação peptídica — corrigindo
-   isso, o valor chega a ~5.796 Da.
+   mas o motivo principal é a água perdida em cada ligação peptídica.
+
+## Notas de organização
+
+- `lab-124.py` era **duplicata exata** de `lab-122.py` (mesmo md5) e foi removida.
+- Faltavam arquivos que os laboratórios citam: `jsonFileHandler.py`,
+  `calc_weight_json.py`, `files/insulin.json` e o README do laboratório 09. Foram
+  criados seguindo o padrão dos demais — resumo em português, analogia e equivalente
+  em inglês no topo.
+- Os arquivos vieram do laboratório em uma pasta `documents/` com nomes `lab-NNN.py`
+  e foram reorganizados por módulo, mantendo o número original no nome.
 
 ---
 
